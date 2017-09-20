@@ -66,15 +66,8 @@ Set `convert_metric` to `true` or `false` as described above.
 </launch>
 ```
 
-## Robot model / marker meshes
-To visualize a robot model or a visualization_msgs/Marker mesh, you need to run a static file server that serves the meshes.
-The server must be configured to allow for cross-origin requests.
-A guide for doing this with the Caddy and Apache servers is here: https://github.com/hcrlab/wiki/blob/master/web_development/serving_urdf.md
-
-Once you have a file server running, change the *Global options / Collada file server URL* to the base URL of your server.
-By default, it is set to `http://WINDOW.LOCATION.HOSTNAME:8001`.
-
-Also note that the Robot Web Tools effort runs a file server for several robots at http://resources.robotwebtools.org, as [described here](https://wiki.ros.org/ros3djs#Mesh_Resource_Hosting).
+## Grid
+This display is fairly straightforward.
 
 ## Interactive markers
 To use interactive markers, you must run an instance of [interactive_marker_proxy](https://wiki.ros.org/interactive_marker_proxy) for each interactive marker server you want to run.
@@ -89,9 +82,25 @@ Here is a sample launch file for the `/basic_controls` interactive marker server
 </node>
 ```
 
+## Markers
+
+## Marker array
+
+## Occupancy grid
+
 ## PointCloud2
 This display subscribes to a sensor_msgs/PointCloud2 topic.
 However, you should not use this display to visualize point clouds that are published at a high frequency.
 In its current implementation, ros3djs uses the main thread to process each point cloud, which can take a couple of seconds per point cloud.
 As a result, if you subscribe to a topic that publishes point clouds even as slowly as 1 Hz, the browser will be frozen and impossible to use.
 To reiterate: you should only use this display to show point clouds that are very small or published very occasionally.
+
+## Robot model / marker meshes
+To visualize a robot model or a visualization_msgs/Marker mesh, you need to run a static file server that serves the meshes.
+The server must be configured to allow for cross-origin requests.
+A guide for doing this with the Caddy and Apache servers is here: https://github.com/hcrlab/wiki/blob/master/web_development/serving_urdf.md
+
+Once you have a file server running, change the *Global options / Collada file server URL* to the base URL of your server.
+By default, it is set to `http://WINDOW.LOCATION.HOSTNAME:8001`.
+
+Also note that the Robot Web Tools effort runs a file server for several robots at http://resources.robotwebtools.org, as [described here](https://wiki.ros.org/ros3djs#Mesh_Resource_Hosting).
