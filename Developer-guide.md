@@ -1,3 +1,6 @@
+This guide is for developers who want to contribute to the development of `<ros-rviz>` itself.
+If you want to integrate `<ros-rviz>` into an application, see the [[User guide]].
+
 Here is a work in progress on a best practices guide for `<ros-rviz>` displays:
 - All user-facing properties should have `notify: true`. Otherwise, when the user changes these properties, they don't get updated in the `config` object.
 - All initialization should take place in a method called `_optionsChanged(ros, tfClient, viewer, globalOptions.videoServer, topic, frameId)`. All dependencies should be listed. When any dependency changes, we should completely remove and recreate the display.
