@@ -13,6 +13,7 @@ Initialize bower. This creates a bower.json file:
 ```
 cd my_project
 bower init
+# Answer questions (answers are mostly unimportant)
 ```
 
 Next, add `<ros-rviz>` to bower.json:
