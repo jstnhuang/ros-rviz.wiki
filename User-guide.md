@@ -3,6 +3,11 @@ This guide is for developers who want to use `<ros-rviz>` in their own applicati
 # Downloading and adding to your page
 See [[Downloading and adding <ros-rviz> to a page]].
 
+Releases follow semantic versioning.
+That is, the major version number will update for backwards-incompatible changes.
+Generally, any change to the properties or methods of the main `<ros-rviz>` element and any change to the structure of the `config` will be considered backwards-incompatible.
+This means that you can safely run `bower update` if you have a `bower.json` entry like: `"ros-rviz": "jstnhuang/ros-rviz#^3.0.0"`.
+
 # Running `<ros-rviz>`
 To use `<ros-rviz>`, you must run, at a minimum, a [rosbridge websocket server](https://wiki.ros.org/rosbridge_server) and [tf2_web_republisher](https://wiki.ros.org/tf2_web_republisher).
 Here is a sample launch file for these requirements:
