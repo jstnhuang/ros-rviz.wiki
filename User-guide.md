@@ -166,6 +166,18 @@ Sample config:
 ```
 
 ## Interactive markers
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Interactive markers",
+  options: {
+    topic: "/basic_controls"
+  },
+  type: "interactiveMarkers"
+}
+```
+
 To use interactive markers, you must run an instance of [interactive_marker_proxy](https://wiki.ros.org/interactive_marker_proxy) for each interactive marker server you want to run.
 See the ros3djs [Visualizing Interactive Markers](https://wiki.ros.org/ros3djs/Tutorials/VisualizingInteractiveMarkers) tutorial.
 
@@ -179,15 +191,53 @@ Here is a sample launch file for the `/basic_controls` interactive marker server
 ```
 
 ## Markers
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Markers",
+  options: {
+    topic: "/visualization_marker"
+  },
+  type: "markers"
+}
+```
+
 This display visualizes a visualization_msgs/Marker topic.
 Note that unlike the desktop version of rviz, you cannot show or hide specific namespaces of markers.
 If you want to display a mesh marker, you must serve the meshes as described in the "Robot model" section below.
 
 ## Marker array
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Marker array",
+  options: {
+    topic: "/visualization_marker_array"
+  },
+  type: "markerArray"
+}
+```
+
 This display visualizes a visualization_msgs/MarkerArray topic.
 If you want to display mesh markers, you must serve the meshes as described in the "Robot model" section below.
 
 ## Occupancy grid
+Sample config (note that you may see a `color` option, but it is ignored):
+```js
+{
+  isShown: true,
+  name: "Map",
+  options: {
+    continuous: true,
+    opacity: 1,
+    topic: "/map"
+  },
+  type: "occupancyGrid"
+}
+```
+
 This display shows a map (nav_msgs/OccupancyGrid).
 You must serve the map using:
 ```
@@ -195,13 +245,40 @@ rosrun map_server map_server /path/to/map.yaml
 ```
 
 ## PointCloud2
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Point cloud",
+  options: {
+    topic: "/cloud",
+    size: 0.01
+  },
+  type: "pointCloud2"
+}
+```
+
 This display subscribes to a sensor_msgs/PointCloud2 topic.
 However, you should not use this display to visualize point clouds that are published at a high frequency.
 In its current implementation, ros3djs uses the main thread to process each point cloud, which can take a couple of seconds per point cloud.
 As a result, if you subscribe to a topic that publishes point clouds even as slowly as 1 Hz, the browser will be frozen and impossible to use.
 To reiterate: you should only use this display to show point clouds that are very small or published very occasionally.
 
-## Robot model / marker meshes
+## Robot model
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Robot model",
+  options: {
+    param: "robot_description"
+  },
+  type: "urdf"
+}
+```
+
+Loads the URDF described in the `robot_description` param.
+
 To visualize a robot model or a visualization_msgs/Marker mesh, you need to run a static file server that serves the meshes.
 The server must be configured to allow for cross-origin requests.
 A guide for doing this with the Caddy and Apache servers is here: https://github.com/hcrlab/wiki/blob/master/web_development/serving_urdf.md
