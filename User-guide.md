@@ -21,11 +21,11 @@ The `<ros-rviz>` is configured by its `config` property, which is a JavaScript o
 The best way to figure out the format of the `config` is to manually set up `<ros-rviz>` and click on the "Load config" button.
 
 The overall structure is like so:
-```
+```js
 var config = {
-  "globalOptions": { ... },
-  "sidebarOpened": true,
-  "displays": [ {...}, {...}, ...]
+  globalOptions: { ... },
+  sidebarOpened: true,
+  displays: [ {...}, {...}, ...]
 };
 ```
 
@@ -69,21 +69,36 @@ rviz.set('config.sidebarOpened', false);
 To manipulate arrays in the config (such as to add or remove a display), use the `push` or `splice` methods, which behave just like the native Array methods of the same name:
 ```js
 var display = {
-  "isShown": true,
-  "name": "Grid",
-  "options": {
-    "cellSize": "1",
-    "color": "#cccccc",
-    "numCells": "10"
+  isShown: true,
+  name: "Grid",
+  options: {
+    cellSize: "1",
+    color: "#cccccc",
+    numCells: "10"
   },
-  "type": "grid"
+  type: "grid"
 };
 rviz.push('config.displays', display);
 rviz.splice('config.displays', 0, 1); // Delete 1 display starting from index 0.
 ```
 
 # Displays
+Each display is documented below.
+
 ## Depth cloud
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Depth cloud",
+  options: {
+    topic: "depthcloud_encoded",
+    frameId: "/head_camera_rgb_optical_frame"
+  },
+  type: "depthCloud"
+}
+```
+
 Before you can run a depth cloud, you must run a [depthcloud_encoder](https://wiki.ros.org/depthcloud_encoder) node.
 See the ros3djs [Point Cloud Streaming from a Kinect](https://wiki.ros.org/ros3djs/Tutorials/Point%20Cloud%20Streaming%20from%20a%20Kinect) tutorial.
 
@@ -136,7 +151,19 @@ Set `convert_metric` to `true` or `false` as described above.
 ```
 
 ## Grid
-This display is fairly straightforward.
+Sample config:
+```js
+{
+  isShown: true,
+  name: "Grid",
+  options: {
+    cellSize: 1,
+    color: "#cccccc",
+    numCells: 10
+  },
+  type: "grid"
+}
+```
 
 ## Interactive markers
 To use interactive markers, you must run an instance of [interactive_marker_proxy](https://wiki.ros.org/interactive_marker_proxy) for each interactive marker server you want to run.
