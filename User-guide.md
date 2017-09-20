@@ -49,6 +49,72 @@ Here is a sample launch file for these requirements:
 **Warning:** if a user enters a non-existent frame ID into `<ros-rviz>`, `tf2_web_republisher` will publish an error message saying that frame does not exist at a high frequency, forever.
 For that reason, it is a good idea to regularly check on `tf2_web_republisher` and restart it if necessary.
 
+# The config
+The `<ros-rviz>` is configured by its `config` property, which is a JavaScript object.
+The best way to figure out the format of the `config` is to manually set up `<ros-rviz>` and click on the "Load config" button.
+
+The overall structure is like so:
+```
+var config = {
+  "globalOptions": { ... },
+  "sidebarOpened": true,
+  "displays": [ {...}, {...}, ...]
+};
+```
+
+- **globalOptions** contains various global options. It appears at the top of the display list and cannot be removed by the user.
+  - **background**: The background color of the viewer
+  - **colladaLoader**: Either "collada" or "collada2", specifies what version of the Collada loader to use.
+  - **colladaServer**: Server that serves mesh files, as described in the "Robot model" display documentation below.
+  - **fixedFrame**: The fixed frame of the overall visualization
+  - **url**: The websocket URL to connect to
+  - **videoServer**: A [ros_web_video](https://wiki.ros.org/ros_web_video) server URL, used mainly for the depth cloud display
+- **sidebarOpened**: True or false, whether the sidebar is opened or not
+- **displays**: A list of display objects. Each display object has the following structure:
+  - **isShown**: True or false, whether or not the display is hidden or shown
+  - **name**: The name of the display shown in the sidebar
+  - **options**: An object of display-specific options, documented in more detail in the displays section below
+  - **type**: The type of the display. Currently supported types are: "depthCloud", "grid", "interactiveMarkers", "markers", "markerArray", "occupancyGrid", "pointCloud2", and "urdf".
+
+## Updating the config
+You can use the "Load config" button to view the current config and replace it with another.
+
+There are two ways to update the config programmatically:
+#### Updating the whole config at once
+To update the entire config (e.g., on page load), set the `config` property to a new JavaScript object of the config:
+
+```js
+var updated_config = { ... };
+var rviz = document.getElementById('rviz');
+rviz.config = updated_config;
+```
+
+This may cause noticeable refreshes, such as meshes being reloaded, etc.
+
+#### Update part of the config
+To just update part of the config, use the `set` method on the element:
+```js
+var rviz = document.getElementById('rviz');
+rviz.set('config.displays.0.name', 'Hello world');
+rviz.set('config.sidebarOpened', false);
+```
+
+To manipulate arrays in the config (such as to add or remove a display), use the `push` or `splice` methods, which behave just like the native Array methods of the same name:
+```js
+var display = {
+  "isShown": true,
+  "name": "Grid",
+  "options": {
+    "cellSize": "1",
+    "color": "#cccccc",
+    "numCells": "10"
+  },
+  "type": "grid"
+};
+rviz.push('config.displays', display);
+rviz.splice('config.displays', 0, 1); // Delete 1 display starting from index 0.
+```
+
 # Displays
 ## Depth cloud
 Before you can run a depth cloud, you must run a [depthcloud_encoder](https://wiki.ros.org/depthcloud_encoder) node.
