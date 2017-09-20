@@ -77,6 +77,17 @@ By default, it is set to `http://WINDOW.LOCATION.HOSTNAME:8001`.
 Also note that the Robot Web Tools effort runs a file server for several robots at http://resources.robotwebtools.org, as [described here](https://wiki.ros.org/ros3djs#Mesh_Resource_Hosting).
 
 ## Interactive markers
+To use interactive markers, you must run an instance of [interactive_marker_proxy](https://wiki.ros.org/interactive_marker_proxy) for each interactive marker server you want to run.
+See the ros3djs [Visualizing Interactive Markers](https://wiki.ros.org/ros3djs/Tutorials/VisualizingInteractiveMarkers) tutorial.
+
+#### Sample launch file
+Here is a sample launch file for the `/basic_controls` interactive marker server:
+```xml
+<node pkg="interactive_marker_proxy" type="proxy" name="interactive_marker_proxy_basic_controls">
+  <remap from="target_frame" to="/base_link" />
+  <remap from="topic_ns" to="/basic_controls" />
+</node>
+```
 
 ## PointCloud2
 This display subscribes to a sensor_msgs/PointCloud2 topic.
