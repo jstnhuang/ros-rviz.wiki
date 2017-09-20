@@ -21,6 +21,51 @@ See the ros3djs [Point Cloud Streaming from a Kinect](https://wiki.ros.org/ros3d
 We assume that [ros_web_video](https://wiki.ros.org/ros_web_video) is running on `http://WINDOW.LOCATION.HOSTNAME:9999`.
 We also assume that the focal length of the camera is 525.
 
+#### Do you need to run convert_metric?
+The tutorial above assumes that you are using a Kinect, which requires you to run the `depth_image_proc/convert_metric` nodelet.
+This is only needed for cameras whose drivers produce depth data with the `16UC1` encoding.
+`16UC1` data is interpreted as a 16-bit millimeter distance.
+Other cameras may produce data with the `32FC` encoding, which is interpreted as a 32-bit floating point distance in meters.
+To check if your camera needs to run the `depth_image_proc/convert_metric` nodelet, run the appropriate command similar to this:
+```
+rostopic echo /camera/depth_registered/image_raw -n1 | less
+```
+
+Check the `encoding` field.
+If it is `32FC1`, you do not need to run `convert_metric`.
+If it is `16UC1`, you do.
+
+Also, be careful: for some robots, this may differ in simulation versus on the real robot.
+
+#### Sample launch file
+This sample launch file starts `ros_web_video` on port 9999, and runs depthcloud_encoder with the given depth topic, color topic, and camera frame.
+Set `convert_metric` to `true` or `false` as described above.
+```xml
+<launch>
+  <arg name="convert_metric" doc="Set to true if the depth encoding is 16UC1, false if it is 32FC1" />
+  <arg name="depth_topic" default="/head_camera/depth_registered/image_raw" />
+  <arg name="color_topic" default="/head_camera/rgb/image_raw" />
+  <arg name="camera_frame" default="/head_camera_rgb_optical_frame" />
+
+  <node pkg="ros_web_video" type="ros_web_video" name="web_video_server">
+    <param name="port" value="9999" />
+    <param name="framerate" value="15" />
+    <param name="bitrate" value="250000" />
+    <param name="profile" value="best" />
+  </node>
+  <node pkg="nodelet" type="nodelet" name="convert_metric" args="standalone depth_image_proc/convert_metric" if="$(arg convert_metric)">
+    <remap from="image_raw" to="$(arg depth_topic)" />
+    <remap from="image" to="$(arg depth_topic)_float" />
+  </node>
+  <node pkg="depthcloud_encoder" type="depthcloud_encoder_node" name="depthcloud_encoder">
+    <param name="rgb" value="$(arg color_topic)" />
+    <param if="$(arg convert_metric)" name="depth" value="$(arg depth_topic)_float" />
+    <param unless="$(arg convert_metric)" name="depth" value="$(arg depth_topic)" />
+    <param name="camera_frame_id" value="$(arg camera_frame)" />
+  </node>
+</launch>
+```
+
 ## Robot model / marker meshes
 To visualize a robot model or a visualization_msgs/Marker mesh, you need to run a static file server that serves the meshes.
 The server must be configured to allow for cross-origin requests.
