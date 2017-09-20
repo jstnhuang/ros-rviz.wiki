@@ -83,10 +83,20 @@ Here is a sample launch file for the `/basic_controls` interactive marker server
 ```
 
 ## Markers
+This display visualizes a visualization_msgs/Marker topic.
+Note that unlike the desktop version of rviz, you cannot show or hide specific namespaces of markers.
+If you want to display a mesh marker, you must serve the meshes as described in the "Robot model" section below.
 
 ## Marker array
+This display visualizes a visualization_msgs/MarkerArray topic.
+If you want to display mesh markers, you must serve the meshes as described in the "Robot model" section below.
 
 ## Occupancy grid
+This display shows a map (nav_msgs/OccupancyGrid).
+You must serve the map using:
+```
+rosrun map_server map_server /path/to/map.yaml
+```
 
 ## PointCloud2
 This display subscribes to a sensor_msgs/PointCloud2 topic.
