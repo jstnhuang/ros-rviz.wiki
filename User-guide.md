@@ -1,7 +1,7 @@
 This guide is for developers who want to use `<ros-rviz>` in their own applications.
 
 # Downloading and adding to your page
-See [[Downloading and adding <ros-rviz> to a page]].
+See [Downloading and adding <ros-rviz> to a page](Downloading-and-adding--ros-rviz--to-a-page).
 
 Releases follow semantic versioning.
 That is, the major version number will update for backwards-incompatible changes.
