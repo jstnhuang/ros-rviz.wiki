@@ -1,7 +1,7 @@
 This guide is for developers who want to use `<ros-rviz>` in their own applications.
 
 # Downloading and adding to your page
-See [Downloading and adding <ros-rviz> to a page](Downloading-and-adding--ros-rviz--to-a-page).
+See [Downloading and adding ros-rviz to a page](Downloading-and-adding--ros-rviz--to-a-page).
 
 Releases follow semantic versioning.
 That is, the major version number will update for backwards-incompatible changes.
@@ -107,7 +107,7 @@ Sample config:
 Before you can run a depth cloud, you must run a [depthcloud_encoder](https://wiki.ros.org/depthcloud_encoder) node.
 See the ros3djs [Point Cloud Streaming from a Kinect](https://wiki.ros.org/ros3djs/Tutorials/Point%20Cloud%20Streaming%20from%20a%20Kinect) tutorial.
 
-We assume that [ros_web_video](https://wiki.ros.org/ros_web_video) is running on `http://WINDOW.LOCATION.HOSTNAME:9999`.
+This display assumes that [ros_web_video](https://wiki.ros.org/ros_web_video) is running on `config.globalOptions.videoServer`, which is `http://WINDOW.LOCATION.HOSTNAME:9999` by default.
 We also assume that the focal length of the camera is 525.
 
 #### Do you need to run convert_metric?
